@@ -1476,5 +1476,44 @@
       }
     });
   </script>
+  <script>
+    // Lightbox robusto: recebe cliques mesmo quando overlays cobrem as fotografias.
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+      const close = document.getElementById('lightbox-close');
+      if (!modal || !modalImg) return;
+      const showPhoto = (img) => {
+        modalImg.src = img.currentSrc || img.src;
+        modalImg.alt = img.alt || '';
+        if (caption) caption.textContent = img.closest('.lightbox-trigger')?.dataset.caption || img.alt || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+      const hidePhoto = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+      document.querySelectorAll('img[data-asset]').forEach((img) => {
+        const surface = img.closest('.lightbox-trigger') || img.parentElement;
+        if (!surface) return;
+        surface.style.cursor = 'zoom-in';
+        surface.addEventListener('click', (event) => {
+          if (event.target.closest('a, button')) return;
+          event.preventDefault();
+          event.stopPropagation();
+          showPhoto(img);
+        }, true);
+      });
+      close?.addEventListener('click', hidePhoto);
+      modal.addEventListener('click', (event) => { if (event.target === modal) hidePhoto(); });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) hidePhoto();
+      });
+    });
+  </script>
 </body>
 </html>
