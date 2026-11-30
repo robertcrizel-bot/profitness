@@ -1327,8 +1327,22 @@
             const el = document.querySelector(`[data-asset="${key}"]`);
             if (el) {
               if (el.tagName === 'VIDEO') {
+                // Padroniza a reprodução automática em loop dos vídeos das modalidades.
+                if (key.startsWith('mod-')) {
+                  el.autoplay = true;
+                  el.loop = true;
+                  el.muted = true;
+                  el.playsInline = true;
+                  el.preload = 'auto';
+                  el.addEventListener('canplay', () => {
+                    if (!document.hidden) el.play().catch(() => {});
+                  });
+                }
                 el.src = customSrc;
                 el.load();
+                if (key.startsWith('mod-')) {
+                  el.play().catch(() => {});
+                }
               } else {
                 el.src = customSrc;
               }
