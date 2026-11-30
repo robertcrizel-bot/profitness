@@ -742,7 +742,7 @@
         
         <!-- Foto 1: Grande Vertical (Área de Musculação) -->
         <figure
-          class="lightbox-trigger cursor-pointer md:col-span-5 md:row-span-2 editorial-img-wrap rounded-2xl bg-charcoal border border-white/10 min-h-[340px] md:min-h-[540px] group reveal"
+          class="lightbox-trigger cursor-pointer md:col-span-5 md:row-span-2 editorial-img-wrap rounded-2xl bg-charcoal border border-white/10 min-h-[210px] md:min-h-[390px] group reveal"
           data-caption="Área de Musculação — Espaço amplo e equipado para treinos completos"
         >
           <img
@@ -767,7 +767,7 @@
 
         <!-- Foto 2: Panorâmica Superior (Equipamentos) -->
         <figure
-          class="lightbox-trigger cursor-pointer md:col-span-7 editorial-img-wrap rounded-2xl bg-charcoal border border-white/10 min-h-[250px] md:min-h-[260px] group reveal reveal-delay-1"
+          class="lightbox-trigger cursor-pointer md:col-span-7 editorial-img-wrap rounded-2xl bg-charcoal border border-white/10 min-h-[155px] md:min-h-[185px] group reveal reveal-delay-1"
           data-caption="Equipamentos — Máquinas selecionadas para biomecânica e segurança"
         >
           <img
@@ -1444,6 +1444,16 @@
               openLightbox(img.src, img.alt, fig.dataset.caption);
             }
           });
+        });
+
+        // Todas as demais fotos do site também abrem ampliadas ao toque/clique
+        document.querySelectorAll('img[data-asset]').forEach((img) => {
+          img.style.cursor = 'zoom-in';
+          if (!img.closest('.lightbox-trigger')) {
+            img.addEventListener('click', () => {
+              openLightbox(img.currentSrc || img.src, img.alt, img.alt);
+            });
+          }
         });
 
         if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
