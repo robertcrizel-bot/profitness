@@ -577,14 +577,16 @@
         
         <!-- 01. Musculação (Destaque Largo) -->
         <article class="group lg:col-span-7 relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[340px] sm:min-h-[400px] flex items-end reveal">
-          <img
+          <video
             data-asset="mod-musculacao"
-            src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1400&q=85"
-            alt="Musculação na ProFitness Academia"
-            loading="lazy"
-            onerror="this.src='https://placehold.co/1200x800/151515/FFFFFF?text=MUSCULACAO'"
-            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.65] group-hover:brightness-[0.8] contrast-110"
-          />
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Vídeo da modalidade Musculação na ProFitness Academia"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-90 cursor-zoom-in contrast-110"
+          ></video>
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
           <div class="relative z-10 p-6 sm:p-8 w-full flex flex-col justify-end">
             <div class="flex items-center justify-between mb-3">
@@ -697,7 +699,30 @@
           </div>
         </article>
 
-        <!-- 06. Alongamento (Vídeo da modalidade) -->
+        <!-- 06. Jump -->
+        <article class="group lg:col-span-4 relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[300px] sm:min-h-[330px] flex items-end reveal">
+          <video
+            data-asset="mod-jump"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Vídeo da modalidade Jump na ProFitness Academia"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-90 cursor-zoom-in contrast-110"
+          ></video>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 p-6 sm:p-7 w-full">
+            <span class="font-display text-sm font-bold tracking-[0.25em] text-crimson block mb-2">06</span>
+            <h3 class="font-display text-3xl font-extrabold uppercase text-white tracking-tight">Jump</h3>
+            <p class="text-sm text-ash mt-2 leading-relaxed">
+              Ritmo, energia e condicionamento em uma aula dinâmica sobre mini trampolim
+            </p>
+            <div class="h-[2px] w-0 bg-crimson mt-4 group-hover:w-16 transition-all duration-500"></div>
+          </div>
+        </article>
+
+        <!-- 07. Alongamento (Vídeo da modalidade) -->
         <article class="group lg:col-span-12 relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[240px] sm:min-h-[260px] flex items-end sm:items-center reveal">
           <video
             data-asset="mod-alongamento"
@@ -713,7 +738,7 @@
           <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/45 to-transparent pointer-events-none"></div>
           <div class="relative z-10 p-6 sm:p-10 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div class="max-w-xl">
-              <span class="font-display text-sm font-bold tracking-[0.25em] text-crimson block mb-2">06</span>
+              <span class="font-display text-sm font-bold tracking-[0.25em] text-crimson block mb-2">07</span>
               <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight">Alongamento</h3>
               <p class="text-sm sm:text-base text-ash mt-2 leading-relaxed">
                 Mobilidade articular, flexibilidade e recuperação muscular para sustentar sua evolução com saúde e longevidade.
@@ -1306,7 +1331,8 @@
       'hero-video': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/video_home.mp4',
       'experiencia-principal': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_004.jpg',
       'experiencia-detalhe': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_007.jpg',
-      'mod-musculacao': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_020.jpg',
+      'mod-musculacao': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/musculacao_instagram.mp4',
+      'mod-jump': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/jump_instagram.mp4',
       'mod-core': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/core_training_instagram.mp4',
       'mod-fight': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/3708678613219506336.mp4',
       'mod-pilates': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_024.jpg',
@@ -1570,7 +1596,9 @@
       if (!sourceVideos.length || !modal || !modalVideo || !close) return;
 
       const titles = {
+        'mod-musculacao': 'Musculação',
         'mod-core': 'Core Training',
+        'mod-jump': 'Jump',
         'mod-fight': 'Functional Fight',
         'mod-fitdance': 'Fit Dance',
         'mod-alongamento': 'Alongamento'
