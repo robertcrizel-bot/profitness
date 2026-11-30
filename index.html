@@ -603,15 +603,16 @@
 
         <!-- 02. Core Training -->
         <article class="group lg:col-span-5 relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[340px] sm:min-h-[400px] flex items-end reveal reveal-delay-1">
-          <img
+          <video
             data-asset="mod-core"
-            style="object-position:center top"
-            src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=85"
-            alt="Core Training na ProFitness Academia"
-            loading="lazy"
-            onerror="this.src='https://placehold.co/900x900/151515/FFFFFF?text=CORE+TRAINING'"
-            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.65] group-hover:brightness-[0.8] contrast-110"
-          />
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Vídeo da modalidade Core Training na ProFitness Academia"
+            class="absolute inset-0 w-full h-full object-cover object-center cursor-zoom-in filter brightness-[0.72] contrast-110"
+          ></video>
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
           <div class="relative z-10 p-6 sm:p-8 w-full">
             <div class="flex items-center justify-between mb-3">
@@ -1306,7 +1307,7 @@
       'experiencia-principal': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_004.jpg',
       'experiencia-detalhe': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_007.jpg',
       'mod-musculacao': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_020.jpg',
-      'mod-core': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/3612885024276213660.jpg',
+      'mod-core': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/core_training_instagram.mp4',
       'mod-fight': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/3708678613219506336.mp4',
       'mod-pilates': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_024.jpg',
       'mod-fitdance': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/fitdance_instagram.mp4',
@@ -1544,7 +1545,7 @@
     // Ampliação dos vídeos de Fit Dance e Alongamento ao clicar.
     document.addEventListener('DOMContentLoaded', () => {
       const sourceVideos = document.querySelectorAll(
-        'video[data-asset="mod-fitdance"], video[data-asset="mod-alongamento"]'
+        'video[data-asset="mod-core"], video[data-asset="mod-fitdance"], video[data-asset="mod-alongamento"]'
       );
       const modal = document.getElementById('lightbox-modal');
       const modalImage = document.getElementById('lightbox-img');
@@ -1569,8 +1570,14 @@
           modalImage.classList.add('hidden');
           modalVideo.classList.remove('hidden');
           modalVideo.src = sourceVideo.currentSrc || sourceVideo.src;
-          if (caption) caption.textContent =
-            sourceVideo.dataset.asset === 'mod-fitdance' ? 'Fit Dance' : 'Alongamento';
+          if (caption) {
+            const titles = {
+              'mod-core': 'Core Training',
+              'mod-fitdance': 'Fit Dance',
+              'mod-alongamento': 'Alongamento'
+            };
+            caption.textContent = titles[sourceVideo.dataset.asset] || 'Vídeo da modalidade';
+          }
           modal.classList.remove('hidden');
           modal.classList.add('flex');
           document.body.style.overflow = 'hidden';
