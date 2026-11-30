@@ -675,15 +675,16 @@
 
         <!-- 05. Fit Dance -->
         <article class="group lg:col-span-4 relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[300px] sm:min-h-[330px] flex items-end reveal reveal-delay-2">
-          <img
+          <video
             data-asset="mod-fitdance"
-            style="object-position:center bottom"
-            src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?auto=format&fit=crop&w=1000&q=85"
-            alt="Fit Dance na ProFitness Academia"
-            loading="lazy"
-            onerror="this.src='https://placehold.co/800x800/151515/FFFFFF?text=FIT+DANCE'"
-            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.6] group-hover:brightness-[0.78] contrast-110"
-          />
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Vídeo da modalidade Fit Dance na ProFitness Academia"
+            class="absolute inset-0 w-full h-full object-cover object-center cursor-zoom-in filter brightness-[0.72] contrast-110"
+          ></video>
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
           <div class="relative z-10 p-6 sm:p-7 w-full">
             <span class="font-display text-sm font-bold tracking-[0.25em] text-crimson block mb-2">05</span>
@@ -1308,7 +1309,7 @@
       'mod-core': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/3612885024276213660.jpg',
       'mod-fight': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/3708678613219506336.mp4',
       'mod-pilates': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_024.jpg',
-      'mod-fitdance': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/Gemini_Generated_Image_58sb0q58sb0q58sb.jpg',
+      'mod-fitdance': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/fitdance_instagram.mp4',
       'mod-alongamento': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/4036706893201517547.mp4',
       'estrutura-1': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_005.jpg',
       'estrutura-2': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_011.jpg',
@@ -1540,40 +1541,49 @@
     });
   </script>
   <script>
-    // Ampliação do vídeo de Alongamento ao clicar, mantendo reprodução em tela cheia.
+    // Ampliação dos vídeos de Fit Dance e Alongamento ao clicar.
     document.addEventListener('DOMContentLoaded', () => {
-      const sourceVideo = document.querySelector('video[data-asset="mod-alongamento"]');
+      const sourceVideos = document.querySelectorAll(
+        'video[data-asset="mod-fitdance"], video[data-asset="mod-alongamento"]'
+      );
       const modal = document.getElementById('lightbox-modal');
       const modalImage = document.getElementById('lightbox-img');
       const modalVideo = document.getElementById('lightbox-video');
       const close = document.getElementById('lightbox-close');
       const caption = document.getElementById('lightbox-caption');
-      if (!sourceVideo || !modal || !modalVideo || !close) return;
+      if (!sourceVideos.length || !modal || !modalVideo || !close) return;
 
-      const openVideo = () => {
-        modalImage.classList.add('hidden');
-        modalVideo.classList.remove('hidden');
-        modalVideo.src = sourceVideo.currentSrc || sourceVideo.src;
-        if (caption) caption.textContent = 'Alongamento';
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-        modalVideo.play().catch(() => {});
-      };
       const closeVideo = () => {
         modalVideo.pause();
         modalVideo.removeAttribute('src');
         modalVideo.load();
         modalVideo.classList.add('hidden');
         modalImage.classList.remove('hidden');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
       };
-      sourceVideo.addEventListener('click', openVideo);
+
+      sourceVideos.forEach((sourceVideo) => {
+        sourceVideo.addEventListener('click', () => {
+          modalImage.classList.add('hidden');
+          modalVideo.classList.remove('hidden');
+          modalVideo.src = sourceVideo.currentSrc || sourceVideo.src;
+          if (caption) caption.textContent =
+            sourceVideo.dataset.asset === 'mod-fitdance' ? 'Fit Dance' : 'Alongamento';
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          modalVideo.play().catch(() => {});
+        });
+      });
+
       close.addEventListener('click', closeVideo);
       modal.addEventListener('click', (event) => {
         if (event.target === modal) closeVideo();
       });
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeVideo();
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeVideo();
       });
     });
   </script>
