@@ -706,9 +706,9 @@
             controls
             preload="metadata"
             aria-label="Vídeo da modalidade Alongamento na ProFitness Academia"
-            class="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.58] contrast-110"
+            class="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.88] contrast-110 cursor-zoom-in"
           ></video>
-          <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/75 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/45 to-transparent pointer-events-none"></div>
           <div class="relative z-10 p-6 sm:p-10 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div class="max-w-xl">
               <span class="font-display text-sm font-bold tracking-[0.25em] text-crimson block mb-2">06</span>
@@ -1276,6 +1276,13 @@
         alt=""
         class="max-h-[80vh] w-auto max-w-full rounded-2xl border border-white/10 shadow-2xl object-contain"
       />
+      <video
+        id="lightbox-video"
+        class="hidden max-h-[80vh] w-auto max-w-full rounded-2xl border border-white/10 shadow-2xl"
+        controls
+        autoplay
+        playsinline
+      ></video>
       <p id="lightbox-caption" class="text-sm text-ash text-center tracking-wide"></p>
     </div>
   </div>
@@ -1529,6 +1536,44 @@
       modal.addEventListener('click', (event) => { if (event.target === modal) hidePhoto(); });
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !modal.classList.contains('hidden')) hidePhoto();
+      });
+    });
+  </script>
+  <script>
+    // Ampliação do vídeo de Alongamento ao clicar, mantendo reprodução em tela cheia.
+    document.addEventListener('DOMContentLoaded', () => {
+      const sourceVideo = document.querySelector('video[data-asset="mod-alongamento"]');
+      const modal = document.getElementById('lightbox-modal');
+      const modalImage = document.getElementById('lightbox-img');
+      const modalVideo = document.getElementById('lightbox-video');
+      const close = document.getElementById('lightbox-close');
+      const caption = document.getElementById('lightbox-caption');
+      if (!sourceVideo || !modal || !modalVideo || !close) return;
+
+      const openVideo = () => {
+        modalImage.classList.add('hidden');
+        modalVideo.classList.remove('hidden');
+        modalVideo.src = sourceVideo.currentSrc || sourceVideo.src;
+        if (caption) caption.textContent = 'Alongamento';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        modalVideo.play().catch(() => {});
+      };
+      const closeVideo = () => {
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+        modalVideo.classList.add('hidden');
+        modalImage.classList.remove('hidden');
+      };
+      sourceVideo.addEventListener('click', openVideo);
+      close.addEventListener('click', closeVideo);
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeVideo();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeVideo();
       });
     });
   </script>
