@@ -657,14 +657,17 @@
 
         <!-- 04. Mat Pilates -->
         <article class="group lg:col-span-4 relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 min-h-[300px] sm:min-h-[330px] flex items-end reveal reveal-delay-1">
-          <img
+          <video
             data-asset="mod-pilates"
-            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=85"
-            alt="Mat Pilates na ProFitness Academia"
-            loading="lazy"
-            onerror="this.src='https://placehold.co/800x800/151515/FFFFFF?text=MAT+PILATES'"
-            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.6] group-hover:brightness-[0.78] contrast-110"
-          />
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            aria-label="Vídeo da modalidade Mat Pilates na ProFitness Academia"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-90 contrast-110 cursor-zoom-in"
+          ></video>
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
           <div class="relative z-10 p-6 sm:p-7 w-full">
             <span class="font-display text-sm font-bold tracking-[0.25em] text-crimson block mb-2">04</span>
@@ -1597,6 +1600,7 @@
 
       const titles = {
         'mod-musculacao': 'Musculação',
+        'mod-pilates': 'Mat Pilates',
         'mod-core': 'Core Training',
         'mod-jump': 'Jump',
         'mod-fight': 'Functional Fight',
