@@ -1411,8 +1411,8 @@
             const el = document.querySelector(`[data-asset="${key}"]`);
             if (el) {
               if (el.tagName === 'VIDEO') {
-                // Padroniza a reprodução automática em loop dos vídeos das modalidades.
-                if (key.startsWith('mod-')) {
+                // Garante reprodução dos vídeos do Hero e das modalidades após aplicar a fonte.
+                if (key.startsWith('hero-video') || key.startsWith('mod-')) {
                   el.autoplay = true;
                   el.loop = true;
                   el.muted = true;
@@ -1424,7 +1424,7 @@
                 }
                 el.src = customSrc;
                 el.load();
-                if (key.startsWith('mod-')) {
+                if (key.startsWith('hero-video') || key.startsWith('mod-')) {
                   el.play().catch(() => {});
                 }
               } else {
