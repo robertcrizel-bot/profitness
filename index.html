@@ -211,6 +211,11 @@
         height: 360px;
         min-height: 360px;
       }
+      /* No mobile, manter as cores naturais do Google Maps. */
+      .map-container iframe.dark-map-iframe,
+      .map-container iframe.dark-map-iframe:hover {
+        filter: none;
+      }
     }
 
     /* Indicador pulsante discreto */
