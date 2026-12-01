@@ -353,7 +353,7 @@
         class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 brightness-50 pointer-events-none"
       ></video>
 
-      <!-- Vídeo principal preservado na proporção original, sem zoom ou cortes -->
+      <!-- Vídeo principal: permanece sozinho no mobile -->
       <video
         id="hero-bg-video"
         data-asset="hero-video"
@@ -363,8 +363,21 @@
         playsinline
         preload="auto"
         aria-hidden="true"
-        class="absolute inset-0 z-[1] w-full h-full object-contain object-center brightness-[0.78] contrast-[1.08] scale-125 opacity-[0.85]"
+        class="absolute inset-0 z-[1] w-full h-full object-contain object-center brightness-[0.78] contrast-[1.08] scale-125 opacity-[0.85] lg:hidden"
       ></video>
+
+      <!-- No desktop, três vídeos lado a lado; o terceiro fica no centro -->
+      <div class="absolute inset-0 z-[1] hidden lg:grid grid-cols-3 items-center">
+        <div class="relative h-full min-w-0 overflow-hidden flex items-center justify-center">
+          <video data-asset="hero-video-left" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="w-full h-full object-contain object-center opacity-90"></video>
+        </div>
+        <div class="relative h-full min-w-0 overflow-hidden flex items-center justify-center">
+          <video data-asset="hero-video-center" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="w-full h-full object-contain object-center opacity-95"></video>
+        </div>
+        <div class="relative h-full min-w-0 overflow-hidden flex items-center justify-center">
+          <video data-asset="hero-video-right" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="w-full h-full object-contain object-center opacity-90"></video>
+        </div>
+      </div>
 
       <!-- Overlays cinematográficos para contraste e legibilidade impecável -->
       <div class="absolute inset-0 bg-gradient-to-r from-[#090909]/92 via-[#090909]/55 to-[#090909]/15"></div>
@@ -1369,6 +1382,9 @@
       'hero': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_023.jpg',
       'hero-video-bg': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/video_home.mp4',
       'hero-video': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/video_home.mp4',
+      'hero-video-left': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/video_home.mp4',
+      'hero-video-center': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/home_video_3.mp4',
+      'hero-video-right': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/home_video_2.mp4',
       'experiencia-principal': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/Gemini_Generated_Image_4brg5c4brg5c4brg.jpg',
       'experiencia-detalhe': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/google_maps/maps_004.jpg',
       'mod-musculacao': 'https://raw.githubusercontent.com/robertcrizel-bot/profitness/main/ProFitness/musculacao_instagram.mp4',
