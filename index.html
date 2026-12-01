@@ -367,21 +367,21 @@
       ></video>
 
       <!-- No desktop, três vídeos lado a lado; o terceiro fica no centro -->
-      <div class="absolute inset-0 z-[1] hidden lg:grid grid-cols-3 items-center">
-        <div class="relative h-full min-w-0 overflow-hidden flex items-center justify-center">
-          <video data-asset="hero-video-left" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="w-full h-full object-contain object-center opacity-90"></video>
+      <div class="absolute inset-0 z-[2] hidden lg:grid grid-cols-3 gap-0">
+        <div class="relative h-full w-full min-w-0 overflow-hidden">
+          <video data-asset="hero-video-left" autoplay muted loop playsinline preload="auto" aria-hidden="true" class="absolute inset-0 block w-full h-full object-cover object-center opacity-100"></video>
         </div>
-        <div class="relative h-full min-w-0 overflow-hidden flex items-center justify-center">
-          <video data-asset="hero-video-center" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="w-full h-full object-contain object-center opacity-95"></video>
+        <div class="relative h-full w-full min-w-0 overflow-hidden">
+          <video data-asset="hero-video-center" autoplay muted loop playsinline preload="auto" aria-hidden="true" class="absolute inset-0 block w-full h-full object-cover object-center opacity-100"></video>
         </div>
-        <div class="relative h-full min-w-0 overflow-hidden flex items-center justify-center">
-          <video data-asset="hero-video-right" autoplay muted loop playsinline preload="metadata" aria-hidden="true" class="w-full h-full object-contain object-center opacity-90"></video>
+        <div class="relative h-full w-full min-w-0 overflow-hidden">
+          <video data-asset="hero-video-right" autoplay muted loop playsinline preload="auto" aria-hidden="true" class="absolute inset-0 block w-full h-full object-cover object-center opacity-100"></video>
         </div>
       </div>
 
       <!-- Overlays cinematográficos para contraste e legibilidade impecável -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#090909]/92 via-[#090909]/55 to-[#090909]/15"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-[#090909]/55"></div>
+      <div class="absolute inset-0 z-[3] bg-gradient-to-r from-[#090909]/35 via-[#090909]/20 to-[#090909]/30 lg:from-[#090909]/25 lg:via-[#090909]/15 lg:to-[#090909]/25 pointer-events-none"></div>
+      <div class="absolute inset-0 z-[3] bg-gradient-to-t from-[#090909]/75 via-transparent to-[#090909]/20 pointer-events-none"></div>
     </div>
 
     <!-- Conteúdo Principal do Hero -->
@@ -1408,10 +1408,10 @@
         // 1. Aplica fotos e vídeo oficiais configurados no objeto PROFITNESS_ASSETS
         Object.entries(PROFITNESS_ASSETS).forEach(([key, customSrc]) => {
           if (customSrc && customSrc.trim() !== '') {
-            const el = document.querySelector(`[data-asset="${key}"]`);
-            if (el) {
+            const elements = document.querySelectorAll(`[data-asset="${key}"]`);
+            elements.forEach((el) => {
               if (el.tagName === 'VIDEO') {
-                // Garante reprodução dos vídeos do Hero e das modalidades após aplicar a fonte.
+                // Inicializa todos os vídeos que compartilham o mesmo asset.
                 if (key.startsWith('hero-video') || key.startsWith('mod-')) {
                   el.autoplay = true;
                   el.loop = true;
@@ -1430,7 +1430,7 @@
               } else {
                 el.src = customSrc;
               }
-            }
+            });
           }
         });
 
