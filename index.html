@@ -1486,28 +1486,62 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       try {
-        // 1. Aplica fotos e vídeo oficiais configurados no objeto PROFITNESS_ASSETS
+        const isMobile = window.matchMedia('(max-width: 1023px)').matches;
+        const lazyVideoObserver = isMobile && 'IntersectionObserver' in window
+          ? new IntersectionObserver((entries, observer) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const video = entry.target;
+                const source = video.dataset.deferredSrc;
+                if (source && !video.src) {
+                  video.src = source;
+                  video.load();
+                  video.play().catch(() => {});
+                }
+                observer.unobserve(video);
+              });
+            }, { rootMargin: '350px 0px', threshold: 0.01 })
+          : null;
+
+        // 1. Aplica fotos e vídeos oficiais. No mobile, prioriza o Hero e adia os demais.
         Object.entries(PROFITNESS_ASSETS).forEach(([key, customSrc]) => {
           if (customSrc && customSrc.trim() !== '') {
             const elements = document.querySelectorAll(`[data-asset="${key}"]`);
             elements.forEach((el) => {
               if (el.tagName === 'VIDEO') {
-                // Inicializa todos os vídeos que compartilham o mesmo asset.
-                if (key.startsWith('hero-video') || key.startsWith('mod-')) {
-                  el.autoplay = true;
-                  el.loop = true;
-                  el.muted = true;
-                  el.playsInline = true;
-                  el.preload = 'auto';
-                  el.addEventListener('canplay', () => {
-                    if (!document.hidden) el.play().catch(() => {});
-                  });
+                const isHero = key === 'hero-video';
+                const isHeroDuplicate = key === 'hero-video-bg';
+                const isModality = key.startsWith('mod-');
+
+                el.autoplay = true;
+                el.loop = true;
+                el.muted = true;
+                el.playsInline = true;
+
+                if (isMobile && isHeroDuplicate) {
+                  // Evita baixar uma segunda cópia do vídeo do Hero no celular.
+                  el.preload = 'none';
+                  el.removeAttribute('src');
+                  return;
                 }
+
+                if (isMobile && isModality) {
+                  // Vídeos das modalidades só começam a baixar perto da área visível.
+                  el.preload = 'none';
+                  if (lazyVideoObserver) {
+                    el.dataset.deferredSrc = customSrc;
+                    lazyVideoObserver.observe(el);
+                  } else {
+                    el.src = customSrc;
+                    el.load();
+                  }
+                  return;
+                }
+
+                el.preload = isMobile && isHero ? 'auto' : 'auto';
                 el.src = customSrc;
                 el.load();
-                if (key.startsWith('hero-video') || key.startsWith('mod-')) {
-                  el.play().catch(() => {});
-                }
+                if (!isMobile || isHero) el.play().catch(() => {});
               } else {
                 el.src = customSrc;
               }
