@@ -1510,7 +1510,7 @@
             elements.forEach((el) => {
               if (el.tagName === 'VIDEO') {
                 const isHero = key === 'hero-video';
-                const isHeroDuplicate = key === 'hero-video-bg';
+                const isHeroAuxiliary = key.startsWith('hero-video') && !isHero;
                 const isModality = key.startsWith('mod-');
 
                 el.autoplay = true;
@@ -1518,7 +1518,7 @@
                 el.muted = true;
                 el.playsInline = true;
 
-                if (isMobile && isHeroDuplicate) {
+                if (isMobile && isHeroAuxiliary) {
                   // Evita baixar uma segunda cópia do vídeo do Hero no celular.
                   el.preload = 'none';
                   el.removeAttribute('src');
